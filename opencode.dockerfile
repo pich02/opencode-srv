@@ -26,6 +26,7 @@ RUN apt-get update && apt-get install -y \
     gh \
     gosu \
     procps \
+    libgl1-mesa* \
     openssh-client \
     python3 \
     python3-pip \
