@@ -86,6 +86,10 @@ Once the container is running, open:
 http://localhost:4000
 ```
 
+## Graphics and software rendering
+
+The image installs `libosmesa6` / `libosmesa6-dev` (off-screen Mesa, i.e. software OpenGL rendering without a display) and `xvfb` (a virtual X framebuffer for headless GUI tools). The unprivileged `opencode` user is a member of the `video` and `render` groups so tools can access video devices and GPU render nodes (`/dev/dri`). Access to real devices still depends on the host exposing them into the container.
+
 ## Stopping
 
 Use the same `-f <compose-file>` you started with, e.g.:

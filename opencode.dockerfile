@@ -34,12 +34,18 @@ RUN apt-get update && apt-get install -y \
     python3-pip \
     python3-venv \
     zip \
-    unzip; \
+    unzip \
+    libosmesa6 \
+    libosmesa6-dev \
+    xvfb; \
     apt clean; \
     rm -rf /var/lib/apt/lists/*; \
     ln -sf /bin/bash /bin/sh; \
     groupadd --system --gid $GID opencode; \
     useradd --uid $UID --gid opencode -s /bin/bash --create-home --home-dir /home/opencode opencode; \
+    groupadd -f video; \
+    groupadd -f render; \
+    usermod -aG video,render opencode; \
     echo 'ALL ALL = (ALL:ALL) NOPASSWD: ALL' >> /etc/sudoers; \
     ARCH=$(dpkg --print-architecture) && \
     case "$ARCH" in amd64) GOARCH=amd64 ;; arm64) GOARCH=arm64 ;; *) echo "Unsupported arch: $ARCH" && exit 1 ;; esac && \
